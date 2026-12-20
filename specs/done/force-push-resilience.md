@@ -89,3 +89,7 @@ End-to-end smoke test against a real consumer:
    - With `on_source_rewrite=rewrite`: should be `(d0, m2)`.
    - With `on_source_rewrite=preserve`: should be `(d1, m2)` (old behavior).
    - With `on_source_rewrite=error`: should fail with a clear message.
+
+## Status
+
+Implemented in both repos (`on_source_rewrite` / `ON_SOURCE_REWRITE`, `scripts/find-dist-parent.sh`, both build scripts). Later extended with a `fresh` mode, per-push commit trailers and tagging of the old dist tip (see the README's "Rebased / force-pushed source" section). The end-to-end smoke test against a real consumer described above has no record of having been run.
