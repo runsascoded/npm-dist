@@ -6,9 +6,9 @@ DEFAULT_PKG_FIELDS="name,description,type,bin,main,module,browser,types,typings,
 # pkg_fields <include_csv> <exclude_csv>: print the comma-separated fields to take from source:
 # $include_csv (default: DEFAULT_PKG_FIELDS) minus $exclude_csv, matching whole field names.
 pkg_fields() {
-  jq -nr --arg include "${1:-$DEFAULT_PKG_FIELDS}" --arg exclude "$2" '
+  jq -nr --arg included "${1:-$DEFAULT_PKG_FIELDS}" --arg excluded "$2" '
     def fields: split(",") | map(gsub("^\\s+|\\s+$"; "")) | map(select(. != ""));
-    ($include | fields) - ($exclude | fields) | join(",")
+    ($included | fields) - ($excluded | fields) | join(",")
   '
 }
 

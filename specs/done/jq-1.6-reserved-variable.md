@@ -40,3 +40,9 @@ The existing tests pass with a newer jq, so they can't catch this. Run `tests/` 
 Retry pltly's [`build_dist`][job] (no new commit needed). Its `package.json` now has `peerDependenciesMeta` (`react-dom` is optional), so it needs that commit's new fields as well: reverting the commit isn't a good fix.
 
 [job]: https://gitlab.com/runsascoded/js/pltly/-/jobs/19160665317
+
+## Implemented
+
+- `pkg_fields` uses `$included` / `$excluded`, in both repos.
+- `tests/test-jq-compat.sh` fails if any script names a jq variable after a keyword, whichever jq is installed.
+- Not run under jq 1.6 itself; retrying pltly's `build_dist` is the live check. The other builtins `pkg_fields` uses (`split`, `map`, `gsub`, `select`, array `-`, `join`) are long-standing, and the same `gsub` pattern was already used by `merge_dist_package_json` on GitLab.
