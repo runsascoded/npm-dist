@@ -83,7 +83,9 @@ pds github <dep> dist
 | `on_source_rewrite` | How to handle force-pushes to source ref: `rewrite` (walk dist back to a shared ancestor and rebuild on top; fail if there is none), `preserve` (chain onto current dist tip), `error` (fail if dist tip's source-parent isn't an ancestor of the new source SHA), `fresh` (start a new dist lineage). See [Rebased / force-pushed source](#rebased--force-pushed-source-starting-a-fresh-dist-lineage) | `'rewrite'` |
 | `old_dist_tag` | Tag for an old dist tip the new dist commit doesn't descend from (`{branch}`, `{sha}` placeholders; `none` disables) | `'{branch}-{sha}'` |
 
-Default `pkg_include` fields: `name,description,keywords,repository,author,license,homepage,bugs,exports`
+Default `pkg_include` fields: `name,description,type,bin,main,module,browser,types,typings,typesVersions,keywords,repository,author,license,homepage,bugs,exports,imports,sideEffects,engines,os,cpu,libc,dependencies,peerDependencies,peerDependenciesMeta,optionalDependencies`
+
+These are package metadata, plus the fields package managers (`dependencies`, `peerDependencies`, `peerDependenciesMeta`, `optionalDependencies`, `engines`, `os`, `cpu`, `libc`, `bin`) and bundlers / TypeScript (`type`, `main`, `module`, `browser`, `types`, `typings`, `typesVersions`, `exports`, `imports`, `sideEffects`) read. To set one to something other than its source value on dist, use `pkg_kvs`; to keep a value edited by hand on the dist branch, list the field in `pkg_exclude`.
 
 ### `prebuilt_dir` mode
 

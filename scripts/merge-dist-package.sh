@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+# Fields taken from source package.json by default: package metadata, plus everything that
+# package managers (installs) and bundlers / TypeScript (resolution, tree-shaking) read.
+DEFAULT_PKG_FIELDS="name,description,type,bin,main,module,browser,types,typings,typesVersions,keywords,repository,author,license,homepage,bugs,exports,imports,sideEffects,engines,os,cpu,libc,dependencies,peerDependencies,peerDependenciesMeta,optionalDependencies"
+
+# pkg_fields <include_csv> <exclude_csv>: print the comma-separated fields to take from source:
+# $include_csv (default: DEFAULT_PKG_FIELDS) minus $exclude_csv, matching whole field names.
+pkg_fields() {
+  jq -nr --arg include "${1:-$DEFAULT_PKG_FIELDS}" --arg exclude "$2" '
+    def fields: split(",") | map(gsub("^\\s+|\\s+$"; "")) | map(select(. != ""));
+    ($include | fields) - ($exclude | fields) | join(",")
+  '
+}
+
 # merge_dist_package_json: merge a subset of fields from a source package.json
 # into an existing dist-branch package.json.
 #

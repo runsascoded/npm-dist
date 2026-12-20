@@ -36,9 +36,6 @@ if [ -z "$PRESERVE_DIRS" ] && [ -n "$SOURCE_DIRS" ]; then
   echo "⚠️ \`source_dirs\` is deprecated, use \`preserve_dirs\` instead." >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
 fi
 
-# Default fields to include from source package.json
-DEFAULT_PKG_FIELDS="name,description,type,bin,main,keywords,repository,author,license,homepage,bugs,exports,dependencies,peerDependencies,optionalDependencies"
-
 echo "Building $DIST_BRANCH from source commit: $SOURCE_SHA"
 
 # Compute short SHA for version suffix
@@ -156,21 +153,7 @@ else
   # Standard mode: merge/transform package.json
 
   # Compute effective field list (include - exclude)
-  if [ -n "$PKG_INCLUDE" ]; then
-    FIELDS_TO_INCLUDE="$PKG_INCLUDE"
-  else
-    FIELDS_TO_INCLUDE="$DEFAULT_PKG_FIELDS"
-  fi
-
-  # Remove excluded fields
-  if [ -n "$PKG_EXCLUDE" ]; then
-    IFS=',' read -ra EXCLUDE_ARR <<< "$PKG_EXCLUDE"
-    for exclude in "${EXCLUDE_ARR[@]}"; do
-      exclude=$(echo "$exclude" | xargs)
-      FIELDS_TO_INCLUDE=$(echo "$FIELDS_TO_INCLUDE" | sed "s/$exclude//g" | sed 's/,,/,/g' | sed 's/^,//' | sed 's/,$//')
-    done
-  fi
-
+  FIELDS_TO_INCLUDE=$(pkg_fields "$PKG_INCLUDE" "$PKG_EXCLUDE")
   echo "Fields to include from source: $FIELDS_TO_INCLUDE"
 
   if [ -f package.json.dist ]; then

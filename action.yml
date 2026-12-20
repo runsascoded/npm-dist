@@ -47,7 +47,7 @@ inputs:
     required: false
     default: 'true'
   pkg_include:
-    description: 'Comma-separated list of package.json fields to include from source (default: name,description,keywords,repository,author,license,homepage,bugs,exports)'
+    description: 'Comma-separated list of package.json fields to include from source (default: metadata, plus the fields package managers and bundlers read; see README)'
     required: false
     default: ''
   pkg_exclude:

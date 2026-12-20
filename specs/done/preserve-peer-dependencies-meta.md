@@ -23,3 +23,13 @@ ERR_PNPM_FETCH_404  GET https://registry.npmjs.org/@rdub%2Ftreemap: Not Found - 
 ## After
 
 Rebuild `@rdub/file-tree`'s dist (any push to its `main`), then hbt can drop its `packageExtensions` workaround.
+
+## Implemented
+
+- `DEFAULT_PKG_FIELDS` moved from `build-dist.sh` to `scripts/merge-dist-package.sh`, and gained `peerDependenciesMeta`, `engines`, `os`, `cpu`, `libc`, `sideEffects`, `types`, `typings`, `typesVersions`, `module`, `browser` and `imports`. Listed fields were already replaced wholesale from source (see `merged-fields-replace.md`), so a peer that stops being optional doesn't linger.
+- New `pkg_fields <include> <exclude>` computes the effective list, matching whole field names. The old `pkg_exclude` handling deleted substrings, so excluding `peerDependencies` or `type` would have mangled `peerDependenciesMeta` / `types`.
+- A listed field that's absent from source is removed from dist. Surveyed local clones of consumers: none loses a field from this (`geo-sankey`, whose source `types` / `module` point at `src/`, sets them with `pkg_kvs`, which is applied after the merge). `package_dir` / `pkgs` builds use `pnpm pack`, not this list, and are unaffected.
+- `tests/test-build-dist.sh` runs the real `build-dist.sh` for two consecutive builds and compares the whole dist `package.json`.
+- Same changes in the GitLab repo.
+
+Not changed: in flatten mode only string *values* are rewritten (`./dist/x` → `./x`), so the keys of an object-valued `browser` field keep their `./dist/` prefix. No surveyed consumer has one.
